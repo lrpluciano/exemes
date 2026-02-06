@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Resultados de Exames</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: #343a40;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            margin-bottom: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            font-size: 2.6em;
+            margin-bottom: 12px;
+            color: #212529;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #6c757d;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        .date-info {
+            margin-top: 8px;
+            color: #868e96;
+            font-size: 0.95em;
+            font-style: italic;
+        }
+
+        .drive-container {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.09);
+            margin-bottom: 35px;
+            border: 1px solid #dee2e6;
+        }
+
+        .drive-title {
+            font-size: 1.9em;
+            color: #343a40;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 600;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .drive-iframe {
+            width: 100%;
+            height: 680px;
+            border: 2px solid #ced4da;
+            border-radius: 14px;
+            background: #f8f9fa;
+            transition: all 0.35s ease;
+        }
+
+        .drive-iframe:hover {
+            border-color: #495057;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 5px solid #6c757d;
+            padding: 22px;
+            margin: 28px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-box h3 {
+            color: #343a40;
+            margin-bottom: 14px;
+            font-size: 1.45em;
+            font-weight: 600;
+        }
+
+        .info-box p {
+            line-height: 1.75;
+            color: #495057;
+            font-size: 1.05em;
+        }
+
+        .instructions {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 25px 0;
+        }
+
+        .instructions h4 {
+            color: #343a40;
+            margin-bottom: 14px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .instructions h4::before {
+            content: "💡";
+        }
+
+        .instructions ul {
+            padding-left: 28px;
+            color: #495057;
+            line-height: 1.9;
+            margin-top: 10px;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #dee2e6, transparent);
+            margin: 35px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 20px;
+            color: #6c757d;
+            font-size: 0.95em;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .drive-iframe {
+                height: 480px;
+            }
+            
+            h1 {
+                font-size: 2.1em;
+            }
+            
+            .drive-container {
+                padding: 25px;
+            }
+            
+            .instructions ul {
+                padding-left: 25px;
+                font-size: 0.95em;
+            }
+            
+            .drive-title {
+                font-size: 1.6em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .drive-iframe {
+                height: 420px;
+            }
+            
+            header {
+                padding: 30px 15px;
+            }
+            
+            h1 {
+                font-size: 1.9em;
+            }
+            
+            .subtitle {
+                font-size: 1.05em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Meus Resultados de Exames</h1>
+            <p class="subtitle">Documentos médicos pessoais</p>
+            <p class="date-info">Última atualização: <span id="currentDate"></span></p>
+        </header>
+
+        <div class="drive-container">
+            <h2 class="drive-title">📁 Meus Documentos Médicos</h2>
+
+            <div class="instructions">
+                <h4>Instruções de Uso</h4>
+                <ul>
+                    <li>Clique em qualquer arquivo para visualizar em detalhes</li>
+                    <li>Use o ícone de download (↓) para salvar cópias locais</li>
+                    <li>Os documentos estão organizados por data de realização</li>
+                    <li>Para imprimir, abra o arquivo e use a opção de impressão do visualizador</li>
+                </ul>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <iframe 
+                class="drive-iframe" 
+                src="https://drive.google.com/embeddedfolderview?id=1w_BXCWT2zl-LHcyLDw9-9SZ3jdqovLcj#grid"
+                title="Meus Resultados de Exames"
+                loading="lazy">
+            </iframe>
+        </div>
+
+        <footer>
+            <p>Área pessoal e confidencial</p>
+            <p style="margin-top: 8px;">© <span id="currentYear"></span> • Documentos médicos particulares</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Definir data atual no rodapé
+            const now = new Date();
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('pt-BR', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            document.getElementById('currentYear').textContent = now.getFullYear();
+            
+            // Melhorar acessibilidade do iframe
+            const iframe = document.querySelector('.drive-iframe');
+            iframe.setAttribute('aria-label', 'Visualização dos meus documentos médicos');
+        });
+    </script>
+</body>
+</html>
